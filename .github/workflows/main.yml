@@ -8,6 +8,13 @@ jobs:
         steps:
         - name: Welcome message
           run: echo "My first github actions job"
-
         - name: Name check
           run: whoami
+
+    secondjob:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Checkout repo
+          uses: actions/checkout@v4
+        - name: read files
+          run: cat README.md
