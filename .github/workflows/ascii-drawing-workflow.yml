@@ -2,41 +2,46 @@ name: ASCII Workflow
 on: push
 
 jobs:
-    build_stage:
-        runs-on: ubuntu:latest
-        steps:
-        - name: checkout repo
-          uses: actions/checkout@v4
-        - name: Execute shell script
-          run: |
-            chmod +x ascii-script.sh
-            ./ascii-script.sh
-        - name: upload dragon file
-          uses: actions/upload-artifact@v4
-          with:
-            name: Dragon file
-            path: dragon.txt
-            
-    test_stage:
-        needs: build_stage
-        runs-on: ubuntu:latest
-        steps:
-        - name: Download dragon file
-          uses: actions/download-artifact@v5
-          with:
-            name: Dragon file
-        - name: test dragon exist
-          run: grep -i "dragon" dragon.txt
+  build_stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v4
 
-    deploy_stage:
-        needs: test_stage
-        runs-on: ubuntu:latest
-        steps:
-        - name: Download dragon file
-          uses: actions/download-artifact@v5
-          with:
-            name: Dragon file
-        - name: Show dragon
-          run: cat dragon.txt
-        - name: deployed
-          run: echo "Deployed successfully"
+      - name: Execute shell script
+        run: |
+          chmod +x ascii-script.sh
+          ./ascii-script.sh
+
+      - name: upload dragon file
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dragon file
+          path: dragon.txt
+
+  test_stage:
+    needs: build_stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download dragon file
+        uses: actions/download-artifact@v5
+        with:
+          name: Dragon file
+
+      - name: test dragon exist
+        run: grep -i "dragon" dragon.txt
+
+  deploy_stage:
+    needs: test_stage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download dragon file
+        uses: actions/download-artifact@v5
+        with:
+          name: Dragon file
+
+      - name: Show dragon
+        run: cat dragon.txt
+
+      - name: deployed
+        run: echo "Deployed successfully"
