@@ -12,6 +12,7 @@ jobs:
           run: whoami
 
     secondjob:
+        needs: firstjob
         runs-on: ubuntu-latest
         steps:
         - name: Checkout repo
