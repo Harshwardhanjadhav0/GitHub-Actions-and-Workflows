@@ -6,16 +6,21 @@ jobs:
     firstjob:
         runs-on: ubuntu-latest
         steps:
-        - name: Welcome message
-          run: echo "My first github actions job"
-        - name: Name check
-          run: whoami
+            - name: Checkout repo
+              uses: actions/checkout@v4
+            - name: upload files
+              uses: actions/upload-artifact@v3
+              with:
+                name: README.md file
+                path: README.md 
 
     secondjob:
         needs: firstjob
         runs-on: ubuntu-latest
         steps:
-        - name: Checkout repo
-          uses: actions/checkout@v4
+        - name: Download files
+          uses: actions/download-artifact@v3
+          with:
+            name: README.md file
         - name: read files
           run: cat README.md
