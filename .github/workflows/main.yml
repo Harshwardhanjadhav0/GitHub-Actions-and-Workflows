@@ -1,0 +1,13 @@
+name: My Workflow
+
+on: push
+
+jobs:
+    firstjob:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Welcome message
+          run: echo "My first github actions job"
+
+        - name: Name check
+          run: whoami
